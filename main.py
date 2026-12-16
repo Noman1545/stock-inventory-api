@@ -1,4 +1,4 @@
-from fastapi import Body, FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="Week 1 - Smart Inventory Starter")
@@ -31,14 +31,7 @@ def home():
 @app.patch("/items/{item_id}", response_model=ItemResponse)
 def update_item(
     item_id: int,
-    item_update: ItemUpdate = Body(
-        openapi_examples={
-            "quantity_only": {
-                "summary": "Update only the quantity",
-                "value": {"quantity": 10},
-            }
-        }
-    ),
+    item_update: ItemUpdate,
 ):
     for item in items_db:
         if item["id"] == item_id:
